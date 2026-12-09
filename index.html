@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NovaCart — discover useful technology, smart gadgets and everyday essentials.">
+  <title>NovaCart — Discover. Compare. Choose.</title>
+  <style>
+    :root {
+      --ink: #142033;
+      --muted: #667085;
+      --blue: #315efb;
+      --blue-dark: #2148d8;
+      --pale: #f3f6ff;
+      --line: #e8ecf4;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: #fff;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header { border-bottom: 1px solid var(--line); background: rgba(255,255,255,.94); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { font-size: 1.45rem; font-weight: 850; letter-spacing: -.8px; }
+    .logo span { color: var(--blue); }
+    nav { display: flex; gap: 28px; color: #475467; font-size: .94rem; }
+    nav a:hover { color: var(--blue); }
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 999px; padding: 12px 19px; background: var(--blue);
+      color: white; font-weight: 700; border: 0;
+    }
+    .nav-cta:hover, .button:hover { background: var(--blue-dark); }
+    .hero { background: linear-gradient(120deg, #f2f5ff 0%, #f8faff 52%, #eef2ff 100%); overflow: hidden; }
+    .hero-inner { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 44px; padding: 76px 0 82px; }
+    .eyebrow { color: var(--blue); font-size: .78rem; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; }
+    h1 { font-size: clamp(2.7rem, 6vw, 4.7rem); line-height: 1.02; letter-spacing: -3px; margin: 16px 0 20px; }
+    h1 span { color: var(--blue); }
+    .hero p { max-width: 510px; color: var(--muted); font-size: 1.08rem; line-height: 1.75; margin: 0 0 28px; }
+    .hero-art {
+      min-height: 360px; border-radius: 30px; position: relative; overflow: hidden;
+      background: radial-gradient(circle at 72% 25%, #b9c9ff 0 10%, transparent 11%),
+                  radial-gradient(circle at 25% 78%, #d7e0ff 0 16%, transparent 17%),
+                  linear-gradient(145deg, #dce5ff, #aebfff);
+      display: grid; place-items: center;
+    }
+    .device { width: 220px; height: 280px; border-radius: 30px; background: #17243a; padding: 12px; transform: rotate(-8deg); box-shadow: 0 28px 60px #263e7a55; }
+    .device-screen { height: 100%; border-radius: 21px; background: linear-gradient(155deg,#fff,#e9efff); display: grid; place-items: center; color: var(--blue); font-size: 4rem; }
+    .float-card { position: absolute; right: 8%; bottom: 12%; padding: 14px 18px; border-radius: 16px; background: white; box-shadow: 0 12px 35px #233b7925; font-weight: 750; }
+    section { padding: 76px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+    h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -1.2px; }
+    .sub { color: var(--muted); margin: 9px 0 0; line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .product { border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: white; }
+    .product-art { height: 190px; display: grid; place-items: center; font-size: 4.2rem; background: var(--pale); }
+    .product:nth-child(2) .product-art { background: #f5f2ff; }
+    .product:nth-child(3) .product-art { background: #eef8f5; }
+    .product-info { padding: 21px; }
+    .tag { display: inline-block; color: var(--blue); font-size: .72rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+    h3 { margin: 9px 0 8px; font-size: 1.15rem; }
+    .product-info p { margin: 0; color: var(--muted); font-size: .93rem; line-height: 1.6; }
+    .note { margin-top: 22px; color: #7a8496; font-size: .83rem; }
+    .about { background: #f8f9fc; }
+    .about-inner { display: grid; grid-template-columns: .8fr 1.2fr; gap: 54px; align-items: start; }
+    .about-mark { border-radius: 26px; padding: 35px; background: #17243a; color: white; }
+    .about-mark strong { display: block; font-size: 2rem; letter-spacing: -1px; }
+    .about-mark span { color: #9db2ff; }
+    .about-copy p { color: var(--muted); line-height: 1.8; margin: 14px 0 0; }
+    .contact { text-align: center; }
+    .contact p { color: var(--muted); line-height: 1.7; max-width: 560px; margin: 14px auto 25px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: #7a8496; font-size: .86rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .nav { min-height: 68px; }
+      nav { display: none; }
+      .hero-inner, .about-inner { grid-template-columns: 1fr; }
+      .hero-inner { padding: 54px 0; gap: 32px; }
+      .hero-art { min-height: 280px; }
+      .device { transform: scale(.82) rotate(-8deg); }
+      section { padding: 58px 0; }
+      .grid { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .about-inner { gap: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#">NOVA<span>CART</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#discover">Discover</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#discover">Explore picks</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <div class="eyebrow">A smarter way to discover</div>
+          <h1>Find the useful.<br><span>Choose smarter.</span></h1>
+          <p>Discover practical tech, clever gadgets and everyday essentials — with clear guides that help you compare before you choose.</p>
+          <a class="button" href="#discover">Discover our picks</a>
+        </div>
+        <div class="hero-art" aria-label="Decorative illustration of a smart device">
+          <div class="device"><div class="device-screen">✦</div></div>
+          <div class="float-card">Good finds. Clear choices.</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="discover">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Explore the collection</div>
+            <h2>Popular categories</h2>
+            <p class="sub">A first look at the kinds of products NovaCart will cover.</p>
+          </div>
+        </div>
+        <div class="grid">
+          <article class="product">
+            <div class="product-art" aria-hidden="true">🎧</div>
+            <div class="product-info">
+              <span class="tag">Technology</span>
+              <h3>Everyday tech</h3>
+              <p>Headphones, chargers and useful accessories for daily life.</p>
+            </div>
+          </article>
+          <article class="product">
+            <div class="product-art" aria-hidden="true">⌚</div>
+            <div class="product-info">
+              <span class="tag">Smart gadgets</span>
+              <h3>Helpful gadgets</h3>
+              <p>Simple devices that can make everyday tasks easier.</p>
+            </div>
+          </article>
+          <article class="product">
+            <div class="product-art" aria-hidden="true">🏠</div>
+            <div class="product-info">
+              <span class="tag">Everyday living</span>
+              <h3>Home essentials</h3>
+              <p>Practical items for a more organised and comfortable home.</p>
+            </div>
+          </article>
+        </div>
+        <p class="note">Prototype preview: these are sample categories, not product recommendations or offers for sale.</p>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap about-inner">
+        <div class="about-mark">
+          <strong>NOVA<span>CART</span></strong>
+          <p>Discover. Compare. Choose.</p>
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">Why NovaCart</div>
+          <h2>Clear information. Better decisions.</h2>
+          <p>Our goal is to make product research easier. We plan to publish straightforward explanations, useful comparisons and practical tips — so visitors can understand what matters before making a choice.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="eyebrow">Stay connected</div>
+        <h2>Have a product in mind?</h2>
+        <p>This demo contact section will be connected to a real contact method only after the site owner chooses one. No personal information is collected in this prototype.</p>
+        <a class="button" href="mailto:hello@example.com">Email placeholder</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 NovaCart — Demo website</span>
+      <span>Discover. Compare. Choose.</span>
+    </div>
+  </footer>
+</body>
+</html>
